@@ -13,10 +13,15 @@
 <nav class="navbar navbar-dark bg-dark">
     <div class="container">
 
-        <a class="navbar-brand"
-           href="{% url 'core:home' %}">
-            Сервис рассылок
-        </a>
+           <a class="navbar-brand"
+       href="{% url 'core:home' %}">
+        Сервис рассылок
+            </a>
+
+             <a class="btn btn-outline-light"
+       href="{% url 'mailing:recipient_list' %}">
+        Получатели
+            </a>
 
     </div>
 </nav>

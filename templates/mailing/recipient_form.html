@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>
+    {% if object %}
+        Редактирование получателя
+    {% else %}
+        Создание получателя
+    {% endif %}
+</h2>
+
+<form method="post">
+
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit"
+            class="btn btn-success">
+
+        Сохранить
+
+    </button>
+
+</form>
+
+{% endblock %}

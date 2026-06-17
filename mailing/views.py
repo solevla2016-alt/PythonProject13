@@ -9,14 +9,37 @@ from django.views.generic import (
 
 from mailing.forms import RecipientForm
 from mailing.models import Recipient
+from django.contrib.auth.mixins import LoginRequiredMixin
 
-class RecipientListView(ListView):
+
+class RecipientListView(
+    LoginRequiredMixin,
+    ListView
+):
     model = Recipient
 
-class RecipientDetailView(DetailView):
+    def get_queryset(self):
+        return Recipient.objects.filter(
+            owner=self.request.user
+        )
+
+class RecipientDetailView(
+    LoginRequiredMixin,
+    DetailView
+):
+
     model = Recipient
 
-class RecipientCreateView(CreateView):
+    def get_queryset(self):
+        return Recipient.objects.filter(
+            owner=self.request.user
+        )
+
+class RecipientCreateView(
+    LoginRequiredMixin,
+    CreateView
+):
+
     model = Recipient
     form_class = RecipientForm
     success_url = reverse_lazy('mailing:recipient_list')
@@ -25,11 +48,29 @@ class RecipientCreateView(CreateView):
         form.instance.owner = self.request.user
         return super().form_valid(form)
 
-class RecipientUpdateView(UpdateView):
+class RecipientUpdateView(
+    LoginRequiredMixin,
+    UpdateView
+):
+
     model = Recipient
     form_class = RecipientForm
     success_url = reverse_lazy('mailing:recipient_list')
 
-class RecipientDeleteView(DeleteView):
+    def get_queryset(self):
+        return Recipient.objects.filter(
+            owner=self.request.user
+        )
+
+class RecipientDeleteView(
+    LoginRequiredMixin,
+    DeleteView
+):
+
     model = Recipient
     success_url = reverse_lazy('mailing:recipient_list')
+
+    def get_queryset(self):
+        return Recipient.objects.filter(
+            owner=self.request.user
+        )

@@ -77,45 +77,45 @@ urlpatterns = [
         name='message_delete'
     ),
 
-path(
-    'mailings/',
-    MailingListView.as_view(),
-    name='mailing_list'
-),
+    path(
+        'mailings/',
+        MailingListView.as_view(),
+        name='mailing_list'
+    ),
 
-path(
-    'mailing/create/',
-    MailingCreateView.as_view(),
-    name='mailing_create'
-),
+    path(
+        'mailing/create/',
+        MailingCreateView.as_view(),
+        name='mailing_create'
+    ),
 
-path(
-    'mailing/<int:pk>/',
-    MailingDetailView.as_view(),
-    name='mailing_detail'
-),
+    path(
+        'mailing/<int:pk>/',
+        MailingDetailView.as_view(),
+        name='mailing_detail'
+    ),
 
-path(
-    'mailing/<int:pk>/update/',
-    MailingUpdateView.as_view(),
-    name='mailing_update'
-),
+    path(
+        'mailing/<int:pk>/update/',
+        MailingUpdateView.as_view(),
+        name='mailing_update'
+    ),
 
-path(
-    'mailing/<int:pk>/delete/',
-    MailingDeleteView.as_view(),
-    name='mailing_delete'
-),
+    path(
+        'mailing/<int:pk>/delete/',
+        MailingDeleteView.as_view(),
+        name='mailing_delete'
+    ),
 
-path(
-    'attempts/',
-    MailingAttemptListView.as_view(),
-    name='attempt_list'
-),
+    #path(
+        #'attempts/',
+        #MailingAttemptListView.as_view(),
+        #name='attempt_list'
+    #),
 
-path(
-    'attempt/<int:pk>/',
-    MailingAttemptDetailView.as_view(),
-    name='attempt_detail'
-),
+    #path(
+        #'attempt/<int:pk>/',
+        #MailingAttemptDetailView.as_view(),
+        #name='attempt_detail'
+    #),
 ]

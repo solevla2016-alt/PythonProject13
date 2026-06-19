@@ -1,6 +1,6 @@
 from django.shortcuts import render
 
-from mailing.models import Mailing, Recipient
+from mailing.models import Mailing, Recipient, MailingAttempt
 
 
 def home(request):
@@ -13,13 +13,16 @@ def home(request):
 
     recipients_count = Recipient.objects.count()
 
+
     success_attempts = MailingAttempt.objects.filter(
         status=MailingAttempt.SUCCESS
     ).count()
 
+
     failed_attempts = MailingAttempt.objects.filter(
         status=MailingAttempt.FAILED
     ).count()
+
 
     context = {
         'total_mailings': total_mailings,

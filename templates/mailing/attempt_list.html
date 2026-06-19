@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Попытки рассылок</h2>
+
+<table class="table table-striped">
+
+    <thead>
+    <tr>
+        <th>Дата</th>
+        <th>Статус</th>
+        <th>Рассылка</th>
+        <th></th>
+    </tr>
+    </thead>
+
+    <tbody>
+
+    {% for object in object_list %}
+
+    <tr>
+
+        <td>{{ object.attempt_time }}</td>
+
+        <td>{{ object.get_status_display }}</td>
+
+        <td>{{ object.mailing }}</td>
+
+        <td>
+
+            <a href="{% url 'mailing:attempt_detail' object.pk %}"
+               class="btn btn-info btn-sm">
+                Подробнее
+            </a>
+
+        </td>
+
+    </tr>
+
+    {% empty %}
+
+    <tr>
+        <td colspan="4">
+            Попыток пока нет
+        </td>
+    </tr>
+
+    {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% endblock %}

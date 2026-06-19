@@ -106,4 +106,16 @@ path(
     MailingDeleteView.as_view(),
     name='mailing_delete'
 ),
+
+path(
+    'attempts/',
+    MailingAttemptListView.as_view(),
+    name='attempt_list'
+),
+
+path(
+    'attempt/<int:pk>/',
+    MailingAttemptDetailView.as_view(),
+    name='attempt_detail'
+),
 ]

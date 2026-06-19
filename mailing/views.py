@@ -25,6 +25,13 @@ from mailing.forms import (
     MailingForm,
 )
 
+from mailing.models import (
+    Recipient,
+    Message,
+    Mailing,
+    MailingAttempt,
+)
+
 
 class RecipientListView(
     LoginRequiredMixin,
@@ -223,4 +230,26 @@ class MailingDeleteView(
     def get_queryset(self):
         return Mailing.objects.filter(
             owner=self.request.user
+        )
+
+class MailingAttemptListView(
+    LoginRequiredMixin,
+    ListView
+):
+    model = MailingAttempt
+
+    def get_queryset(self):
+        return MailingAttempt.objects.filter(
+            mailing__owner=self.request.user
+        )
+
+class MailingAttemptDetailView(
+    LoginRequiredMixin,
+    DetailView
+):
+    model = MailingAttempt
+
+    def get_queryset(self):
+        return MailingAttempt.objects.filter(
+            mailing__owner=self.request.user
         )

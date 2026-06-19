@@ -2,10 +2,72 @@
 
 {% block content %}
 
-<h1>Сервис управления рассылками</h1>
+<h1 class="mb-4">
+    Сервис управления рассылками
+</h1>
 
-<p>
-    Курсовой проект по Django.
-</p>
+<div class="row">
+
+    <div class="col-md-4">
+
+        <div class="card shadow-sm">
+
+            <div class="card-body text-center">
+
+                <h5>
+                    Всего рассылок
+                </h5>
+
+                <h1>
+                    {{ total_mailings }}
+                </h1>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card shadow-sm">
+
+            <div class="card-body text-center">
+
+                <h5>
+                    Активные рассылки
+                </h5>
+
+                <h1>
+                    {{ active_mailings }}
+                </h1>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card shadow-sm">
+
+            <div class="card-body text-center">
+
+                <h5>
+                    Получатели
+                </h5>
+
+                <h1>
+                    {{ recipients_count }}
+                </h1>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
 
 {% endblock %}

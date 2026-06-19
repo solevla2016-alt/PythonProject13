@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>{{ object.subject }}</h2>
+
+<p>
+    <strong>Текст сообщения:</strong>
+</p>
+
+<p>
+    {{ object.body }}
+</p>
+
+<a href="{% url 'mailing:message_list' %}"
+   class="btn btn-secondary">
+    Назад
+</a>
+
+{% endblock %}

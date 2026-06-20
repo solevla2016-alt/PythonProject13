@@ -32,6 +32,8 @@ from mailing.models import (
     MailingAttempt,
 )
 
+from users.services import is_manager
+
 
 class RecipientListView(
     LoginRequiredMixin,
@@ -40,6 +42,9 @@ class RecipientListView(
     model = Recipient
 
     def get_queryset(self):
+        if is_manager(self.request.user):
+            return Recipient.objects.all()
+
         return Recipient.objects.filter(
             owner=self.request.user
         )
@@ -103,6 +108,9 @@ class MessageListView(
     model = Message
 
     def get_queryset(self):
+        if is_manager(self.request.user):
+            return Message.objects.all()
+
         return Message.objects.filter(
             owner=self.request.user
         )
@@ -171,6 +179,9 @@ class MailingListView(
     model = Mailing
 
     def get_queryset(self):
+        if is_manager(self.request.user):
+            return Mailing.objects.all()
+
         return Mailing.objects.filter(
             owner=self.request.user
         )

@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Удаление получателя</h2>
+
+<p>
+    Удалить "{{ object }}"?
+</p>
+
+<form method="post">
+
+    {% csrf_token %}
+
+    <button type="submit"
+            class="btn btn-danger">
+
+        Удалить
+
+    </button>
+
+</form>
+
+{% endblock %}

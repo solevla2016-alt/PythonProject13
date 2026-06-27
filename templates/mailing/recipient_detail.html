@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>{{ object.full_name }}</h2>
+
+<p>
+    <strong>Email:</strong>
+    {{ object.email }}
+</p>
+
+<p>
+    <strong>Комментарий:</strong>
+    {{ object.comment }}
+</p>
+
+<a href="{% url 'mailing:recipient_list' %}"
+   class="btn btn-secondary">
+
+    Назад
+
+</a>
+
+{% endblock %}

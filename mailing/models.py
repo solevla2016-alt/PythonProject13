@@ -1,5 +1,6 @@
 from django.conf import settings
 from django.db import models
+from django.utils import timezone
 
 
 class Recipient(models.Model):
@@ -110,6 +111,26 @@ class Mailing(models.Model):
         verbose_name = 'Рассылка'
         verbose_name_plural = 'Рассылки'
 
+    def update_status(self):
+
+        now = timezone.now()
+
+        if now < self.start_time:
+            new_status = self.CREATED
+
+        elif self.start_time <= now <= self.end_time:
+            new_status = self.STARTED
+
+        else:
+            new_status = self.FINISHED
+
+        if self.status != new_status:
+            self.status = new_status
+
+            self.save(
+                update_fields=['status']
+            )
+
 class MailingAttempt(models.Model):
 
     SUCCESS = 'success'
@@ -148,3 +169,22 @@ class MailingAttempt(models.Model):
     class Meta:
         verbose_name = 'Попытка рассылки'
         verbose_name_plural = 'Попытки рассылки'
+
+    def update_status(self):
+
+        now = timezone.now()
+
+        if now < self.start_time:
+            new_status = self.CREATED
+
+        elif self.start_time <= now <= self.end_time:
+            new_status = self.STARTED
+
+        else:
+            new_status = self.FINISHED
+
+        if self.status != new_status:
+            self.status = new_status
+            self.save(update_fields=['status'])
+
+        return self.status

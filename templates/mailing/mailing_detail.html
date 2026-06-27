@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="card shadow">
+
+    <div class="card-header">
+
+        <h3>
+            Рассылка №{{ object.pk }}
+        </h3>
+
+    </div>
+
+    <div class="card-body">
+
+        <p>
+            <strong>Статус:</strong>
+            {{ object.get_status_display }}
+        </p>
+
+        <p>
+            <strong>Дата начала:</strong>
+            {{ object.start_time }}
+        </p>
+
+        <p>
+            <strong>Дата окончания:</strong>
+            {{ object.end_time }}
+        </p>
+
+        <p>
+            <strong>Сообщение:</strong>
+            {{ object.message.subject }}
+        </p>
+
+        <hr>
+
+        <h5>Получатели</h5>
+
+        <ul>
+
+            {% for recipient in object.recipients.all %}
+
+                <li>
+                    {{ recipient.full_name }}
+                    ({{ recipient.email }})
+                </li>
+
+            {% endfor %}
+
+        </ul>
+
+        <a href="{% url 'mailing:mailing_update' object.pk %}"
+           class="btn btn-warning">
+            Изменить
+        </a>
+
+        <a href="{% url 'mailing:mailing_list' %}"
+           class="btn btn-secondary">
+            Назад
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

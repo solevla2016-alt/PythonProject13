@@ -1,0 +1,173 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <h2 class="fw-bold">
+        Рассылки
+    </h2>
+
+    <a href="{% url 'mailing:mailing_create' %}"
+       class="btn btn-primary">
+        ➕ Создать рассылку
+    </a>
+
+</div>
+
+<div class="card shadow-sm border-0">
+
+    <div class="table-responsive">
+
+        <table class="table table-hover align-middle mb-0">
+
+            <thead class="table-dark">
+
+            <tr>
+
+                <th>ID</th>
+                <th>Статус</th>
+                <th>Активность</th>
+                <th>Начало</th>
+                <th>Окончание</th>
+                <th>Получателей</th>
+                <th width="360">
+                    Действия
+                </th>
+
+            </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% for object in object_list %}
+
+                <tr>
+
+                    <td>
+                        <strong>#{{ object.pk }}</strong>
+                    </td>
+
+                    <td>
+
+                        {% if object.status == 'started' %}
+
+                            <span class="badge bg-success">
+                                Запущена
+                            </span>
+
+                        {% elif object.status == 'finished' %}
+
+                            <span class="badge bg-secondary">
+                                Завершена
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge bg-warning text-dark">
+                                Создана
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+
+                        {% if object.is_enabled %}
+
+                            <span class="badge bg-success">
+                                Активна
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge bg-danger">
+                                Отключена
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+                        {{ object.start_time|date:"d.m.Y H:i" }}
+                    </td>
+
+                    <td>
+                        {{ object.end_time|date:"d.m.Y H:i" }}
+                    </td>
+
+                    <td class="text-center">
+                        {{ object.recipients.count }}
+                    </td>
+
+                    <td>
+
+                        <a href="{% url 'mailing:mailing_detail' object.pk %}"
+                           class="btn btn-info btn-sm">
+                            👁
+                        </a>
+
+                        {% if object.owner == user %}
+
+                        <a href="{% url 'mailing:mailing_update' object.pk %}"
+                           class="btn btn-warning btn-sm">
+                            Изменить
+                        </a>
+
+                        <a href="{% url 'mailing:mailing_delete' object.pk %}"
+                           class="btn btn-danger btn-sm">
+                            Удалить
+                        </a>
+
+                        {% endif %}
+
+                        <a href="{% url 'mailing:mailing_start' object.pk %}"
+                           class="btn btn-success btn-sm">
+                            ▶
+                        </a>
+
+                        {% if user.groups.all.0.name == 'Менеджеры' %}
+
+                            <a href="{% url 'mailing:mailing_toggle' object.pk %}"
+                               class="btn btn-secondary btn-sm">
+
+                                {% if object.is_enabled %}
+                                    🔒
+                                {% else %}
+                                    🔓
+                                {% endif %}
+
+                            </a>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+            {% empty %}
+
+                <tr>
+
+                    <td colspan="7" class="text-center py-5 text-muted">
+
+                        Пока нет ни одной рассылки
+
+                    </td>
+
+                </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

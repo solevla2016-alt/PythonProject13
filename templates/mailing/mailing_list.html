@@ -4,79 +4,170 @@
 
 <div class="d-flex justify-content-between align-items-center mb-4">
 
-    <h2>Рассылки</h2>
+    <h2 class="fw-bold">
+        Рассылки
+    </h2>
 
     <a href="{% url 'mailing:mailing_create' %}"
        class="btn btn-primary">
-        Создать рассылку
+        ➕ Создать рассылку
     </a>
 
 </div>
 
-<table class="table table-striped table-hover">
+<div class="card shadow-sm border-0">
 
-    <thead class="table-dark">
+    <div class="table-responsive">
 
-    <tr>
-        <th>ID</th>
-        <th>Статус</th>
-        <th>Дата начала</th>
-        <th>Дата окончания</th>
-        <th>Получателей</th>
-        <th>Действия</th>
-    </tr>
+        <table class="table table-hover align-middle mb-0">
 
-    </thead>
+            <thead class="table-dark">
 
-    <tbody>
+            <tr>
 
-    {% for object in object_list %}
+                <th>ID</th>
+                <th>Статус</th>
+                <th>Активность</th>
+                <th>Начало</th>
+                <th>Окончание</th>
+                <th>Получателей</th>
+                <th width="360">
+                    Действия
+                </th>
 
-        <tr>
+            </tr>
 
-            <td>{{ object.pk }}</td>
+            </thead>
 
-            <td>{{ object.get_status_display }}</td>
+            <tbody>
 
-            <td>{{ object.start_time }}</td>
+            {% for object in object_list %}
 
-            <td>{{ object.end_time }}</td>
+                <tr>
 
-            <td>{{ object.recipients.count }}</td>
+                    <td>
+                        <strong>#{{ object.pk }}</strong>
+                    </td>
 
-            <td>
+                    <td>
 
-                <a href="{% url 'mailing:mailing_detail' object.pk %}"
-                   class="btn btn-sm btn-info">
-                    Просмотр
-                </a>
+                        {% if object.status == 'started' %}
 
-                <a href="{% url 'mailing:mailing_update' object.pk %}"
-                   class="btn btn-sm btn-warning">
-                    Изменить
-                </a>
+                            <span class="badge bg-success">
+                                Запущена
+                            </span>
 
-                <a href="{% url 'mailing:mailing_delete' object.pk %}"
-                   class="btn btn-sm btn-danger">
-                    Удалить
-                </a>
+                        {% elif object.status == 'finished' %}
 
-            </td>
+                            <span class="badge bg-secondary">
+                                Завершена
+                            </span>
 
-        </tr>
+                        {% else %}
 
-    {% empty %}
+                            <span class="badge bg-warning text-dark">
+                                Создана
+                            </span>
 
-        <tr>
-            <td colspan="6">
-                Рассылок пока нет
-            </td>
-        </tr>
+                        {% endif %}
 
-    {% endfor %}
+                    </td>
 
-    </tbody>
+                    <td>
 
-</table>
+                        {% if object.is_enabled %}
+
+                            <span class="badge bg-success">
+                                Активна
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge bg-danger">
+                                Отключена
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+                        {{ object.start_time|date:"d.m.Y H:i" }}
+                    </td>
+
+                    <td>
+                        {{ object.end_time|date:"d.m.Y H:i" }}
+                    </td>
+
+                    <td class="text-center">
+                        {{ object.recipients.count }}
+                    </td>
+
+                    <td>
+
+                        <a href="{% url 'mailing:mailing_detail' object.pk %}"
+                           class="btn btn-info btn-sm">
+                            👁
+                        </a>
+
+                        {% if object.owner == user %}
+
+                        <a href="{% url 'mailing:mailing_update' object.pk %}"
+                           class="btn btn-warning btn-sm">
+                            Изменить
+                        </a>
+
+                        <a href="{% url 'mailing:mailing_delete' object.pk %}"
+                           class="btn btn-danger btn-sm">
+                            Удалить
+                        </a>
+
+                        {% endif %}
+
+                        <a href="{% url 'mailing:mailing_start' object.pk %}"
+                           class="btn btn-success btn-sm">
+                            ▶
+                        </a>
+
+                        {% if user.groups.all.0.name == 'Менеджеры' %}
+
+                            <a href="{% url 'mailing:mailing_toggle' object.pk %}"
+                               class="btn btn-secondary btn-sm">
+
+                                {% if object.is_enabled %}
+                                    🔒
+                                {% else %}
+                                    🔓
+                                {% endif %}
+
+                            </a>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+            {% empty %}
+
+                <tr>
+
+                    <td colspan="7" class="text-center py-5 text-muted">
+
+                        Пока нет ни одной рассылки
+
+                    </td>
+
+                </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
 
 {% endblock %}

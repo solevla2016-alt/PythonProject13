@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">
+    Пользователи системы
+</h2>
+
+<table class="table table-striped">
+
+    <thead>
+
+    <tr>
+
+        <th>ID</th>
+        <th>Логин</th>
+        <th>Email</th>
+        <th>Статус</th>
+        <th></th>
+
+    </tr>
+
+    </thead>
+
+    <tbody>
+
+    {% for object in object_list %}
+
+        <tr>
+
+            <td>{{ object.pk }}</td>
+
+            <td>{{ object.username }}</td>
+
+            <td>{{ object.email }}</td>
+
+            <td>
+
+                {% if object.is_active %}
+
+                    <span class="badge bg-success">
+                        Активен
+                    </span>
+
+                {% else %}
+
+                    <span class="badge bg-danger">
+                        Заблокирован
+                    </span>
+
+                {% endif %}
+
+            </td>
+
+            <td>
+
+                <a href="{% url 'users:toggle_user' object.pk %}"
+                   class="btn btn-warning btn-sm">
+
+                    {% if object.is_active %}
+                        Заблокировать
+                    {% else %}
+                        Разблокировать
+                    {% endif %}
+
+                </a>
+
+            </td>
+
+        </tr>
+
+    {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% endblock %}

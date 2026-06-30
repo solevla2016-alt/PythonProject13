@@ -29,5 +29,10 @@ class User(AbstractUser):
         verbose_name='Страна'
     )
 
+    is_active = models.BooleanField(
+        default=True,
+        verbose_name='Активен'
+    )
+
     def __str__(self):
         return self.username

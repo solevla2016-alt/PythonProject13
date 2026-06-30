@@ -1,15 +1,23 @@
-# Python
+# Python кэш
 __pycache__/
 *.pyc
-*.pyo
-*.pyd
+*.py[cod]
+*$py.class
+*.so
 
-# Virtual env
-.venv/
-
-# IDE
-.idea/
-
-# Django
+# База данных SQLite
 db.sqlite3
-*.log
+*.sqlite3
+
+# Виртуальное окружение
+.venv/
+venv/
+env/
+.env
+
+# Настройки IDE
+.idea/
+.vscode/
+*.swp
+
+media/

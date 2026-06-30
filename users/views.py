@@ -1,4 +1,7 @@
-from django.contrib.auth.mixins import LoginRequiredMixin
+from django.contrib.auth.mixins import (
+    LoginRequiredMixin,
+    PermissionRequiredMixin,
+)
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, ListView
 from django.shortcuts import get_object_or_404, redirect
@@ -11,32 +14,27 @@ from users.services import is_manager
 class RegisterView(CreateView):
     model = User
     form_class = UserRegisterForm
-    template_name = 'users/register.html'
-    success_url = reverse_lazy('login')
+    template_name = "users/register.html"
+    success_url = reverse_lazy("login")
 
 
 class UserListView(
     LoginRequiredMixin,
-    ListView
+    PermissionRequiredMixin,
+    ListView,
 ):
     model = User
+    permission_required = "users.view_user"
+    raise_exception = False
 
-    def dispatch(self, request, *args, **kwargs):
-
-        if not is_manager(request.user):
-            return redirect('core:home')
-
-        return super().dispatch(
-            request,
-            *args,
-            **kwargs
-        )
+    def handle_no_permission(self):
+        return redirect("core:home")
 
 
 def toggle_user_activity(request, pk):
 
     if not is_manager(request.user):
-        return redirect('core:home')
+        return redirect("core:home")
 
     user = get_object_or_404(
         User,
@@ -47,4 +45,4 @@ def toggle_user_activity(request, pk):
         user.is_active = not user.is_active
         user.save()
 
-    return redirect('users:user_list')
+    return redirect("users:user_list")

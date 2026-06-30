@@ -1,5 +1,6 @@
 # Python кэш
 __pycache__/
+*.pyc
 *.py[cod]
 *$py.class
 *.so
@@ -12,8 +13,11 @@ db.sqlite3
 .venv/
 venv/
 env/
+.env
 
 # Настройки IDE
 .idea/
 .vscode/
 *.swp
+
+media/
